@@ -1,0 +1,126 @@
+<div class="container">
+  <h1>To-Do Application</h1>
+  <hr>
+
+
+  <div class="row">
+    <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <form (ngSubmit)="OnSubmit(taskForm)" #taskForm="ngForm">
+        <div class="form-group">
+          <input
+            type="text"
+            class="form-control"
+            id="task"
+            placeholder="Add new task"
+            name="task"
+            ngModel
+            required
+          />
+          <input
+            type="date"
+            class="form-control mt-2"
+            name="dueDate"
+            ngModel
+          />
+          <select name="priority" class="form-control mt-2" ngModel>
+            <option *ngFor="let priority of priorityOptions" [value]="priority">
+              {{ priority }}
+            </option>
+          </select>
+          <button [disabled]="taskForm.invalid" id="submitButton" type="submit"  class="btn btn-primary">Add task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  </div>
+
+
+  <div class="row mt-4">
+    <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <label>Filter:</label>
+      <select [(ngModel)]="filterStatus" class="form-control">
+        <option value="All">All</option>
+        <option value="Completed">Completed</option>
+        <option value="Incomplete">Incomplete</option>
+      </select>
+      <input
+        type="text"
+        class="form-control mt-2"
+        [(ngModel)]="searchTerm"
+        placeholder="Search Tasks"
+      />
+    </div>
+  </div>
+  </div>
+
+
+  <table class="table mt-4">
+    <thead>
+      <tr>
+        <th scope="col">Task <button (click)="sortTasks('TaskName')">Sort</button></th>
+        <th scope="col">Priority <button (click)="sortTasks('priority')">Sort</button></th>
+        <th scope="col">Due Date <button (click)="sortTasks('dueDate')">Sort</button></th>
+        <th scope="col">Completed</th>
+        <th scope="col">Delete</th>
+        <th scope="col">Edit</th>
+        <th scope="col">Save</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of getFilteredTasks(); index as i">
+        <td>
+          <input
+            [ngClass]="{
+              'edit': t.isEditable,
+              'not-edit': !t.isEditable,
+              'crossed': t.isCompleted
+            }"
+            #taskInput
+            type="text"
+            class="form-control"
+            [value]="t.TaskName"
+            [readOnly]="!t.isEditable"
+          />
+        </td>
+        <td>{{ t.priority }}</td>
+        <td>{{ t.dueDate | date: 'shortDate' }}</td>
+        <td>
+          <input
+            type="checkbox"
+            (change)="OnCheck(i)"
+            [checked]="t.isCompleted"
+          />
+        </td>
+        <td>
+          <button
+
+            class="btn btn-danger"
+            (click)="OnDelete(i)"
+          >
+            Delete
+          </button>
+        </td>
+        <td>
+          <button id="edit"
+            class="btn btn-primary"
+            [disabled]="t.isEditable"
+            (click)="OnEdit(i)"
+          >
+            Edit
+          </button>
+        </td>
+        <td>
+          <button id="save"
+            class="btn btn-warning btn-sm"
+            (click)="OnSave(i, taskInput.value)"
+            [disabled]="!t.isEditable"
+          >
+            Save
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,55 @@
+h1 {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+
+#submitButton {
+  margin: 20px auto 0;
+  display: block;
+  width: 150px;
+}
+
+
+.table tbody tr:nth-child(odd) {
+  background-color: #f9f9f9;
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: #f1f1f1;
+}
+
+
+#delete,
+#edit,
+#save {
+  width: 70px;
+}
+
+.crossed {
+  text-decoration: line-through;
+  color: #888;
+}
+
+
+.table tbody tr:hover {
+  background-color: #e6f0ff;
+}
+
+
+@media (max-width: 379px) {
+  .container {
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 18px;
+  }
+
+  .btn {
+    width: 100%;
+    margin-bottom: 6px;
+  }
+}
